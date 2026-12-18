@@ -706,8 +706,9 @@ export default function AvatekPortal({
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.15 }}
-            className="lg:col-span-5 rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.02] backdrop-blur-xl p-7 space-y-5 shadow-2xl"
+            className="lg:col-span-5 relative rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.02] backdrop-blur-xl p-7 space-y-5 shadow-2xl"
           >
+            <div className="pointer-events-none absolute -inset-0.5 rounded-3xl bg-gradient-to-r from-amber-500/20 via-sky-500/10 to-emerald-500/20 blur-xl opacity-50 -z-10" />
             <div className="flex items-center justify-between text-xs text-slate-400">
               <span className="font-mono text-amber-400">{currentSlide.badge}</span>
               <div className="flex items-center gap-1.5">
