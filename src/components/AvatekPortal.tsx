@@ -814,6 +814,35 @@ export default function AvatekPortal({
               <div className="text-2xl font-bold tabular-nums text-white mt-0.5">0% GST LUT</div>
             </div>
           </div>
+
+          {/* Infinite Enterprise Stack & Compliance Marquee */}
+          <div className="mt-4 overflow-hidden rounded-xl border border-white/5 bg-black/40 py-2.5">
+            <div className="animate-marquee gap-8 text-[11px] font-mono text-slate-400 uppercase tracking-widest">
+              {[
+                'GDPR & EU AI ACT ALIGNED',
+                'HIPAA ZERO-RETENTION',
+                'INDIA DPDP & TCPA READY',
+                'LANGGRAPH + MCP ORCHESTRATION',
+                'DEEPGRAM NOVA-2 + ELEVENLABS',
+                'AIR-GAPPED QDRANT RAG',
+                '0% GST EXPORT LUT',
+                'SOC2 / ISO-27001 CONTROLS',
+                'GDPR & EU AI ACT ALIGNED',
+                'HIPAA ZERO-RETENTION',
+                'INDIA DPDP & TCPA READY',
+                'LANGGRAPH + MCP ORCHESTRATION',
+                'DEEPGRAM NOVA-2 + ELEVENLABS',
+                'AIR-GAPPED QDRANT RAG',
+                '0% GST EXPORT LUT',
+                'SOC2 / ISO-27001 CONTROLS',
+              ].map((item, i) => (
+                <span key={i} className="inline-flex items-center gap-3 whitespace-nowrap">
+                  <span className="w-1 h-1 rounded-full bg-amber-400" />
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
         </motion.section>
 
         {/* Module 1: Interactive Neural Voice Sandbox */}
