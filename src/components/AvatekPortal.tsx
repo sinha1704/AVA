@@ -439,7 +439,7 @@ export default function AvatekPortal({
   return (
     <div
       onMouseMove={(e) => setMousePos({ x: e.clientX, y: e.clientY })}
-      className="min-h-screen bg-[#050507] text-slate-100 relative overflow-x-hidden"
+      className="min-h-screen bg-[#050507] text-slate-100 relative overflow-x-clip"
     >
       {/* Scroll Progress Bar */}
       <motion.div
