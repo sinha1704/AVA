@@ -2,8 +2,9 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import NeuralCanvas from './NeuralCanvas';
+import ArchitecturePipeline from './ArchitecturePipeline';
 import {
   Phone,
   Sparkles,
@@ -130,6 +131,8 @@ export default function AvatekPortal({
   const [currency, setCurrency] = useState<CurrencyCode>('USD');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 25 });
 
   // Hero Carousel
   const [slideIdx, setSlideIdx] = useState(0);
@@ -438,6 +441,11 @@ export default function AvatekPortal({
       onMouseMove={(e) => setMousePos({ x: e.clientX, y: e.clientY })}
       className="min-h-screen bg-[#050507] text-slate-100 relative overflow-x-hidden"
     >
+      {/* Scroll Progress Bar */}
+      <motion.div
+        style={{ scaleX }}
+        className="fixed top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-amber-400 via-sky-400 to-emerald-400 origin-left z-[70]"
+      />
       {/* Interactive Cursor Spotlight */}
       <div
         className="pointer-events-none fixed inset-0 z-0 transition-opacity duration-300"
@@ -758,6 +766,7 @@ export default function AvatekPortal({
           transition={{ duration: 0.5 }}
           className="max-w-7xl mx-auto px-4 pb-12"
         >
+          <ArchitecturePipeline />
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 rounded-2xl border border-white/10 bg-white/[0.02] backdrop-blur-md p-5">
             <div>
               <div className="text-[11px] font-mono text-slate-400 uppercase">Edge Voice Latency</div>
