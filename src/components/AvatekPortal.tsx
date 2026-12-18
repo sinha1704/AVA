@@ -1300,32 +1300,72 @@ export default function AvatekPortal({
       </main>
 
       {/* Footer */}
-      <footer className="relative z-10 border-t border-white/10 bg-black/60 py-10 px-4 text-xs text-slate-400">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between gap-6">
-          <div>
-            <div className="font-bold text-white text-sm mb-1">
-              Avatek Global Technologies Private Limited
+      <footer className="relative z-10 border-t border-white/10 bg-[#040406] pt-14 pb-10 px-4 text-xs text-slate-400">
+        <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-px bg-gradient-to-r from-transparent via-amber-500/50 to-transparent" />
+        <div className="max-w-7xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-white/5">
+          <div className="space-y-3">
+            <div className="flex items-center gap-2.5">
+              <div className="w-7 h-7 rounded-lg border border-amber-500/40 bg-amber-500/10 flex items-center justify-center text-amber-300 font-bold text-[10px]">
+                AVA
+              </div>
+              <span className="font-bold text-white text-sm tracking-wide">
+                Avatek Global Technologies
+              </span>
             </div>
-            <p>Sole Flagship Brand: AVA • 11th Floor, Unit 5B-1116, Ecospace Business Towers, New Town, Kolkata – 700160, India</p>
-            <p className="mt-2">Engage With Us: sales@avatek.ai • demo@avatek.ai • advisory@avatek.ai • noc@avatek.ai</p>
+            <p className="leading-relaxed">
+              11th Floor, Unit 5B-1116, Ecospace Business Towers, New Town, Kolkata – 700160, India
+            </p>
+            <p className="font-mono text-[11px] text-emerald-400">● 24/7 NOC &amp; Global Delivery</p>
           </div>
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              onClick={() => setActiveModal('billing')}
-              className="gold-btn px-4 py-2 rounded-xl text-xs"
-            >
-              ⚡ $499 7-Day Pilot Checkout
-            </button>
-            <button
-              onClick={() => setActiveModal('demo')}
-              className="px-4 py-2 rounded-xl border border-white/10 hover:border-amber-400 text-white"
-            >
-              Book Executive Demo
-            </button>
+
+          <div className="space-y-2.5">
+            <div className="font-semibold text-white uppercase tracking-wider text-[11px]">
+              Platform
+            </div>
+            <div className="flex flex-col gap-2">
+              <a href="#sandbox" className="hover:text-amber-300 transition">Neural Voice Sandbox</a>
+              <a href="#solutions" className="hover:text-amber-300 transition">25-AI Enterprise Portfolio</a>
+              <a href="#pilot" className="hover:text-amber-300 transition">$499 7-Day Live Pilot</a>
+              <a href="#roi" className="hover:text-amber-300 transition">Enterprise ROI Simulator</a>
+            </div>
+          </div>
+
+          <div className="space-y-2.5">
+            <div className="font-semibold text-white uppercase tracking-wider text-[11px]">
+              Engage With Us
+            </div>
+            <div className="flex flex-col gap-2 font-mono text-[11px]">
+              <a href="mailto:sales@avatek.ai" className="hover:text-amber-300 transition">sales@avatek.ai</a>
+              <a href="mailto:demo@avatek.ai" className="hover:text-amber-300 transition">demo@avatek.ai</a>
+              <a href="mailto:advisory@avatek.ai" className="hover:text-amber-300 transition">advisory@avatek.ai</a>
+              <a href="mailto:noc@avatek.ai" className="hover:text-amber-300 transition">noc@avatek.ai</a>
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            <div className="font-semibold text-white uppercase tracking-wider text-[11px]">
+              Start Engagement
+            </div>
+            <div className="flex flex-col gap-2.5">
+              <button
+                onClick={() => setActiveModal('billing')}
+                className="gold-btn px-4 py-2.5 rounded-xl text-xs text-center"
+              >
+                ⚡ $499 7-Day Pilot Checkout
+              </button>
+              <button
+                onClick={() => setActiveModal('demo')}
+                className="px-4 py-2.5 rounded-xl border border-white/10 hover:border-amber-400 text-white text-xs transition"
+              >
+                Book Executive Demo
+              </button>
+            </div>
           </div>
         </div>
-        <div className="max-w-7xl mx-auto mt-6 pt-4 border-t border-white/5 text-[11px]">
-          © 2026–2027 Avatek Global Technologies Private Limited. All Rights Reserved.
+
+        <div className="max-w-7xl mx-auto mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500">
+          <span>© 2026–2027 Avatek Global Technologies Private Limited. All Rights Reserved.</span>
+          <span className="font-mono">GDPR • HIPAA • INDIA DPDP • 0% GST EXPORT LUT</span>
         </div>
       </footer>
 
