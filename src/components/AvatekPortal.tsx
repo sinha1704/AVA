@@ -784,6 +784,19 @@ export default function AvatekPortal({
           </motion.div>
         </section>
 
+        {/* Animated Scroll-to-Explore Indicator */}
+        <div className="flex justify-center pb-8">
+          <motion.a
+            href="#sandbox"
+            animate={{ y: [0, 6, 0] }}
+            transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/[0.03] text-[11px] font-mono text-slate-400 hover:text-amber-300 hover:border-amber-400/40 transition"
+          >
+            <span>SCROLL TO EXPLORE ARCHITECTURE</span>
+            <span className="text-amber-400">↓</span>
+          </motion.a>
+        </div>
+
         {/* Enterprise Telemetry Strip */}
         <motion.section
           initial={{ opacity: 0, y: 16 }}
