@@ -496,13 +496,38 @@ export default function AvatekPortal({
       <header className="sticky top-3 z-40 px-4 mt-3">
         <div className="max-w-7xl mx-auto rounded-2xl border border-white/10 bg-black/60 backdrop-blur-xl px-5 h-16 flex items-center justify-between shadow-2xl shadow-black/50">
           <a href="#" className="flex items-center gap-3">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-300 via-amber-500 to-amber-700 flex items-center justify-center text-black font-black text-sm shadow-lg shadow-amber-500/20">
-              AVA
-            </div>
+            <svg
+              viewBox="0 0 40 40"
+              className="w-10 h-10 shrink-0"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <polygon
+                points="20,2 36,11 36,29 20,38 4,29 4,11"
+                stroke="#D4AF37"
+                strokeWidth="1.6"
+                fill="rgba(212,175,55,0.08)"
+              />
+              <polygon
+                points="20,8 30,14 30,26 20,32 10,26 10,14"
+                stroke="#F7E1A0"
+                strokeWidth="1"
+                strokeOpacity="0.65"
+              />
+              <path
+                d="M20 8V32M10 14L30 26M30 14L10 26"
+                stroke="#D4AF37"
+                strokeWidth="0.9"
+                strokeOpacity="0.6"
+              />
+              <circle cx="20" cy="20" r="3" fill="#F7E1A0" />
+            </svg>
             <div>
-              <div className="font-bold tracking-tight text-sm leading-none">AVATEK</div>
-              <div className="text-[10px] text-slate-400 tracking-widest uppercase mt-0.5">
-                Enterprise AI
+              <div className="font-bold tracking-widest text-sm leading-none text-amber-300">
+                AVA
+              </div>
+              <div className="text-[10px] text-slate-300 tracking-wider uppercase mt-0.5">
+                AVATEK GLOBAL TECHNOLOGIES
               </div>
             </div>
           </a>
