@@ -496,32 +496,11 @@ export default function AvatekPortal({
       <header className="sticky top-3 z-40 px-4 mt-3">
         <div className="max-w-7xl mx-auto rounded-2xl border border-white/10 bg-black/60 backdrop-blur-xl px-5 h-16 flex items-center justify-between shadow-2xl shadow-black/50">
           <a href="#" className="flex items-center gap-3">
-            <svg
-              viewBox="0 0 40 40"
-              className="w-10 h-10 shrink-0"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <polygon
-                points="20,2 36,11 36,29 20,38 4,29 4,11"
-                stroke="#D4AF37"
-                strokeWidth="1.6"
-                fill="rgba(212,175,55,0.08)"
-              />
-              <polygon
-                points="20,8 30,14 30,26 20,32 10,26 10,14"
-                stroke="#F7E1A0"
-                strokeWidth="1"
-                strokeOpacity="0.65"
-              />
-              <path
-                d="M20 8V32M10 14L30 26M30 14L10 26"
-                stroke="#D4AF37"
-                strokeWidth="0.9"
-                strokeOpacity="0.6"
-              />
-              <circle cx="20" cy="20" r="3" fill="#F7E1A0" />
-            </svg>
+            <img
+              src="/ava-logo.jpg"
+              alt="AVA by Avatek Global Technologies"
+              className="w-10 h-10 rounded-xl object-cover border border-amber-500/40 shadow-md shadow-amber-500/10 shrink-0"
+            />
             <div>
               <div className="font-bold tracking-widest text-sm leading-none text-amber-300">
                 AVA
@@ -1308,32 +1287,11 @@ export default function AvatekPortal({
         <div className="max-w-7xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-white/5">
           <div className="space-y-3">
             <div className="flex items-center gap-2.5">
-              <svg
-                viewBox="0 0 40 40"
-                className="w-8 h-8 shrink-0"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <polygon
-                  points="20,2 36,11 36,29 20,38 4,29 4,11"
-                  stroke="#D4AF37"
-                  strokeWidth="1.6"
-                  fill="rgba(212,175,55,0.08)"
-                />
-                <polygon
-                  points="20,8 30,14 30,26 20,32 10,26 10,14"
-                  stroke="#F7E1A0"
-                  strokeWidth="1"
-                  strokeOpacity="0.65"
-                />
-                <path
-                  d="M20 8V32M10 14L30 26M30 14L10 26"
-                  stroke="#D4AF37"
-                  strokeWidth="0.9"
-                  strokeOpacity="0.6"
-                />
-                <circle cx="20" cy="20" r="3" fill="#F7E1A0" />
-              </svg>
+              <img
+                src="/ava-logo.jpg"
+                alt="AVA by Avatek Global Technologies"
+                className="w-9 h-9 rounded-xl object-cover border border-amber-500/40 shrink-0"
+              />
               <span className="font-bold text-white text-sm tracking-wide">
                 Avatek Global Technologies
               </span>
