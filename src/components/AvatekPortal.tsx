@@ -1253,14 +1253,14 @@ export default function AvatekPortal({
             <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 space-y-2">
               <div className="text-xs font-mono text-sky-400">🇺🇸 NORTH AMERICA DESK</div>
               <h3 className="font-bold">USA &amp; Canada</h3>
-              <p className="text-xs text-slate-400">+1 (800) 555-0199</p>
+              <p className="text-xs text-slate-400">Enterprise Remote Delivery</p>
               <div className="font-mono text-xs text-emerald-400 pt-2">EST: {clocks.est}</div>
             </div>
 
             <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 space-y-2">
               <div className="text-xs font-mono text-sky-400">🇬🇧 🇪🇺 UK &amp; EUROPE DESK</div>
               <h3 className="font-bold">London &amp; Frankfurt</h3>
-              <p className="text-xs text-slate-400">+44 20 7946 0921 / +49</p>
+              <p className="text-xs text-slate-400">EU AI Act &amp; GDPR Desk</p>
               <div className="font-mono text-xs text-emerald-400 pt-2">GMT: {clocks.gmt}</div>
             </div>
 
@@ -1318,10 +1318,12 @@ export default function AvatekPortal({
             <div className="font-semibold text-white uppercase tracking-wider text-[11px]">
               Engage With Us
             </div>
-            <div className="flex flex-col gap-2 font-mono text-[11px]">
+            <div className="flex flex-col gap-1.5 font-mono text-[11px]">
               <a href="mailto:sales@avatek.ai" className="hover:text-amber-300 transition">sales@avatek.ai</a>
-              <a href="mailto:demo@avatek.ai" className="hover:text-amber-300 transition">demo@avatek.ai</a>
-              <a href="mailto:advisory@avatek.ai" className="hover:text-amber-300 transition">advisory@avatek.ai</a>
+              <a href="mailto:global@avatek.ai" className="hover:text-amber-300 transition">global@avatek.ai</a>
+              <a href="mailto:enterprise@avatek.ai" className="hover:text-amber-300 transition">enterprise@avatek.ai</a>
+              <a href="mailto:finance@avatek.ai" className="hover:text-amber-300 transition">finance@avatek.ai</a>
+              <a href="mailto:legal@avatek.ai" className="hover:text-amber-300 transition">legal@avatek.ai</a>
               <a href="mailto:noc@avatek.ai" className="hover:text-amber-300 transition">noc@avatek.ai</a>
             </div>
           </div>
@@ -1349,6 +1351,11 @@ export default function AvatekPortal({
 
         <div className="max-w-7xl mx-auto mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500">
           <span>© 2026–2027 Avatek Global Technologies Private Limited. All Rights Reserved.</span>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/privacy-policy" className="hover:text-amber-300 transition">Privacy Policy</Link>
+            <Link href="/terms-of-service" className="hover:text-amber-300 transition">Terms of Service</Link>
+            <Link href="/refund-policy" className="hover:text-amber-300 transition">Refund Policy</Link>
+          </div>
           <span className="font-mono">GDPR • HIPAA • INDIA DPDP • 0% GST EXPORT LUT</span>
         </div>
       </footer>
