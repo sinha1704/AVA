@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Volume2, Square } from 'lucide-react';
+import { Play, Square } from 'lucide-react';
 
 export interface TeamMember {
   id: string;
@@ -15,7 +15,7 @@ export interface TeamMember {
   accent: 'gold' | 'cyan' | 'emerald' | 'purple';
   bio: string;
   skills: string[];
-  voiceScript: string;
+  voiceClauses: { text: string; pauseMs: number }[];
   voiceLang: string;
   voicePitch: number;
   voiceRate: number;
@@ -31,6 +31,7 @@ const ACCENT_STYLES: Record<
     core: string;
     eq: string;
     activeBorder: string;
+    btn: string;
   }
 > = {
   gold: {
@@ -41,6 +42,7 @@ const ACCENT_STYLES: Record<
     core: 'from-amber-200 via-amber-400 to-amber-700',
     eq: 'from-amber-400 to-amber-200',
     activeBorder: 'border-amber-400/80 shadow-amber-500/20',
+    btn: 'hover:border-amber-400/60 hover:text-amber-300',
   },
   cyan: {
     ring: '#38BDF8',
@@ -50,6 +52,7 @@ const ACCENT_STYLES: Record<
     core: 'from-sky-200 via-sky-400 to-blue-700',
     eq: 'from-sky-400 to-cyan-200',
     activeBorder: 'border-sky-400/80 shadow-sky-500/20',
+    btn: 'hover:border-sky-400/60 hover:text-sky-300',
   },
   emerald: {
     ring: '#10B981',
@@ -59,6 +62,7 @@ const ACCENT_STYLES: Record<
     core: 'from-emerald-200 via-emerald-400 to-teal-700',
     eq: 'from-emerald-400 to-teal-200',
     activeBorder: 'border-emerald-400/80 shadow-emerald-500/20',
+    btn: 'hover:border-emerald-400/60 hover:text-emerald-300',
   },
   purple: {
     ring: '#A78BFA',
@@ -68,6 +72,7 @@ const ACCENT_STYLES: Record<
     core: 'from-violet-200 via-violet-400 to-purple-700',
     eq: 'from-violet-400 to-fuchsia-200',
     activeBorder: 'border-violet-400/80 shadow-violet-500/20',
+    btn: 'hover:border-violet-400/60 hover:text-violet-300',
   },
 };
 
@@ -75,14 +80,19 @@ export default function TeamCard3D({
   member,
   index,
   isSpeaking,
-  onToggleSpeak,
+  wordBeat,
+  onStartSpeak,
+  onStopSpeak,
 }: {
   member: TeamMember;
   index: number;
   isSpeaking: boolean;
-  onToggleSpeak: (member: TeamMember) => void;
+  wordBeat: number;
+  onStartSpeak: (member: TeamMember) => void;
+  onStopSpeak: () => void;
 }) {
   const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+  const hoverTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const style = ACCENT_STYLES[member.accent];
 
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -97,7 +107,29 @@ export default function TeamCard3D({
     e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
   };
 
-  const resetTilt = () => setTilt({ rx: 0, ry: 0 });
+  const handleEnter = () => {
+    if (hoverTimerRef.current) clearTimeout(hoverTimerRef.current);
+    hoverTimerRef.current = setTimeout(() => {
+      if (!isSpeaking) onStartSpeak(member);
+    }, 220);
+  };
+
+  const handleLeave = () => {
+    if (hoverTimerRef.current) {
+      clearTimeout(hoverTimerRef.current);
+      hoverTimerRef.current = null;
+    }
+    setTilt({ rx: 0, ry: 0 });
+  };
+
+  const handleToggle = () => {
+    if (isSpeaking) onStopSpeak();
+    else onStartSpeak(member);
+  };
+
+  // Word-synced subtle organic nod/scale on the 3D avatar while speaking
+  const speakScale = isSpeaking ? (wordBeat % 2 === 0 ? 1.07 : 1.02) : 1;
+  const speakNod = isSpeaking ? (wordBeat % 3 === 0 ? -3 : wordBeat % 3 === 1 ? 2 : 0) : 0;
 
   return (
     <motion.div
@@ -109,15 +141,16 @@ export default function TeamCard3D({
       className="h-full"
     >
       <div
+        onMouseEnter={handleEnter}
         onMouseMove={handleMove}
-        onMouseLeave={resetTilt}
-        onClick={() => onToggleSpeak(member)}
+        onMouseLeave={handleLeave}
+        onClick={handleToggle}
         role="button"
         tabIndex={0}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
-            onToggleSpeak(member);
+            handleToggle();
           }
         }}
         style={{
@@ -125,33 +158,65 @@ export default function TeamCard3D({
           transition: 'transform 0.18s cubic-bezier(0.22, 1, 0.36, 1)',
           transformStyle: 'preserve-3d',
         }}
-        className={`solution-spotlight-card h-full rounded-3xl border bg-white/[0.03] backdrop-blur-xl p-6 flex flex-col justify-between shadow-2xl will-change-transform cursor-pointer ${
+        className={`solution-spotlight-card relative h-full rounded-3xl border bg-white/[0.03] backdrop-blur-xl p-6 flex flex-col justify-between shadow-2xl will-change-transform cursor-pointer ${
           isSpeaking
             ? `${style.activeBorder} bg-white/[0.06]`
             : 'border-white/10 hover:border-amber-400/40 shadow-black/40'
         }`}
       >
+        {/* Compact professional Play/Stop icon button */}
+        <button
+          type="button"
+          onClick={(e) => {
+            e.stopPropagation();
+            handleToggle();
+          }}
+          aria-label={isSpeaking ? `Stop ${member.name} voice intro` : `Play ${member.name} voice intro`}
+          title={isSpeaking ? 'Stop voice intro' : 'Play voice intro'}
+          className={`absolute top-4 right-4 z-20 w-8 h-8 rounded-full border inline-flex items-center justify-center transition ${
+            isSpeaking
+              ? 'border-red-500/50 bg-red-500/20 text-red-300 hover:bg-red-500/30'
+              : `border-white/15 bg-black/50 text-slate-300 ${style.btn}`
+          }`}
+        >
+          {isSpeaking ? (
+            <Square className="w-3 h-3 fill-current" />
+          ) : (
+            <Play className="w-3.5 h-3.5 ml-0.5 fill-current" />
+          )}
+        </button>
+
         <div className="space-y-4">
-          {/* 3D Animated AI Avatar Orb */}
+          {/* 3D Animated AI Avatar Orb with word-synced movement */}
           <div className="relative flex items-center justify-center py-3">
             <div
               className={`pointer-events-none absolute w-28 h-28 rounded-full bg-gradient-radial ${style.glow} blur-xl orb-breathe ${
-                isSpeaking ? 'opacity-100 scale-110' : 'opacity-60'
+                isSpeaking ? 'opacity-100 scale-110' : 'opacity-55'
               }`}
             />
             <motion.div
-              animate={isSpeaking ? { y: [0, -5, 0], scale: [1, 1.05, 1] } : { y: 0, scale: 1 }}
-              transition={
-                isSpeaking ? { repeat: Infinity, duration: 1.4, ease: 'easeInOut' } : { duration: 0.3 }
-              }
-              className="relative w-24 h-24 flex items-center justify-center"
+              animate={{ scale: speakScale, rotate: speakNod }}
+              transition={{ duration: 0.16, ease: 'easeOut' }}
+              className="relative w-24 h-24 flex items-center justify-center will-change-transform"
             >
+              {/* Expanding speech ripple ring */}
+              {isSpeaking && (
+                <motion.span
+                  aria-hidden="true"
+                  initial={{ scale: 0.9, opacity: 0.7 }}
+                  animate={{ scale: 1.38, opacity: 0 }}
+                  transition={{ repeat: Infinity, duration: 1.1, ease: 'easeOut' }}
+                  className="pointer-events-none absolute inset-0 rounded-full border"
+                  style={{ borderColor: style.ring }}
+                />
+              )}
+
               <motion.svg
                 viewBox="0 0 100 100"
                 animate={{ rotate: 360 }}
                 transition={{
                   repeat: Infinity,
-                  duration: isSpeaking ? 5 : 18 + index * 3,
+                  duration: isSpeaking ? 4.5 : 18 + index * 3,
                   ease: 'linear',
                 }}
                 className="absolute inset-0 w-full h-full opacity-80"
@@ -171,7 +236,7 @@ export default function TeamCard3D({
                   fill="none"
                   stroke={style.ring}
                   strokeWidth="1"
-                  strokeOpacity={isSpeaking ? '0.75' : '0.4'}
+                  strokeOpacity={isSpeaking ? '0.8' : '0.4'}
                 />
               </motion.svg>
               <div
@@ -196,20 +261,26 @@ export default function TeamCard3D({
             <h3 className="text-lg font-bold text-white">{member.name}</h3>
             <p className={`text-xs font-medium ${style.text}`}>{member.role}</p>
 
-            {/* Live Equalizer when Speaking */}
+            {/* Word-synced Equalizer */}
             <div className="flex items-center justify-center gap-1 h-5 pt-1">
               {isSpeaking ? (
-                [0.4, 0.95, 0.6, 1, 0.55, 0.85, 0.45].map((h, i) => (
+                [0.45, 0.95, 0.65, 1, 0.5, 0.88, 0.4].map((h, i) => (
                   <motion.div
                     key={i}
-                    animate={{ scaleY: [0.25, h, 0.25] }}
-                    transition={{ repeat: Infinity, duration: 0.48, delay: i * 0.05 }}
+                    animate={{
+                      scaleY: [
+                        0.22,
+                        Math.min(1, h * (0.75 + ((wordBeat + i) % 3) * 0.16)),
+                        0.22,
+                      ],
+                    }}
+                    transition={{ repeat: Infinity, duration: 0.42, delay: i * 0.045 }}
                     className={`w-1 h-4 rounded-full bg-gradient-to-t ${style.eq} origin-center`}
                   />
                 ))
               ) : (
                 <span className="text-[10px] font-mono text-slate-500 uppercase tracking-wider">
-                  Click card for voice intro
+                  Hover or tap to listen
                 </span>
               )}
             </div>
@@ -218,30 +289,7 @@ export default function TeamCard3D({
           </div>
         </div>
 
-        <div className="pt-5 mt-5 border-t border-white/10 space-y-3">
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onToggleSpeak(member);
-            }}
-            className={`w-full py-2 rounded-xl text-xs font-semibold inline-flex items-center justify-center gap-2 border transition ${
-              isSpeaking
-                ? 'border-red-500/40 bg-red-500/15 text-red-300 hover:bg-red-500/25'
-                : 'border-white/10 bg-white/5 text-slate-200 hover:border-amber-400/50 hover:text-amber-300'
-            }`}
-          >
-            {isSpeaking ? (
-              <>
-                <Square className="w-3 h-3 fill-current" /> Stop Intro
-              </>
-            ) : (
-              <>
-                <Volume2 className="w-3.5 h-3.5" /> Play Voice Intro
-              </>
-            )}
-          </button>
-
+        <div className="pt-4 mt-4 border-t border-white/10 space-y-3">
           <div className="flex flex-wrap justify-center gap-1.5">
             {member.skills.map((skill) => (
               <span

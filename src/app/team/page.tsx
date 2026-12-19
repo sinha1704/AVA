@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Users, ArrowRight, Volume2 } from 'lucide-react';
@@ -19,11 +19,14 @@ const TEAM_MEMBERS: TeamMember[] = [
     accent: 'gold',
     bio: 'Directs enterprise AI transformation roadmaps, sovereign architecture strategy, and global delivery across North America, Europe, and the GCC.',
     skills: ['AI Strategy', 'Fractional CAIO', 'Enterprise Architecture'],
-    voiceScript:
-      'Greetings. I am AVA Command, leading executive AI strategy and sovereign enterprise architecture at Avatek Global Technologies. From initial roadmap to global rollout, we engineer systems built to perform.',
+    voiceClauses: [
+      { text: 'Good to meet you. I am AVA Command.', pauseMs: 320 },
+      { text: 'I lead executive AI strategy and sovereign architecture here at Avatek Global Technologies.', pauseMs: 340 },
+      { text: 'From first blueprint to global launch, we build systems designed to scale.', pauseMs: 0 },
+    ],
     voiceLang: 'en-US',
-    voicePitch: 0.9,
-    voiceRate: 0.95,
+    voicePitch: 0.92,
+    voiceRate: 0.94,
   },
   {
     id: 'sentinel-01',
@@ -36,11 +39,14 @@ const TEAM_MEMBERS: TeamMember[] = [
     accent: 'emerald',
     bio: 'Leads OWASP LLM Top-10 security hardening, penetration testing audits, and 24/7 managed NOC SLA monitoring from our Kolkata hub.',
     skills: ['VAPT Audits', 'Zero-Trust', '24/7 NOC'],
-    voiceScript:
-      'Sentinel zero-one online. I protect Avatek deployments with zero-trust architecture, OWASP LLM red-teaming, and twenty-four seven NOC monitoring around the clock.',
+    voiceClauses: [
+      { text: 'Sentinel zero-one, reporting in.', pauseMs: 300 },
+      { text: 'I protect every Avatek deployment with zero-trust security and OWASP LLM red-teaming.', pauseMs: 320 },
+      { text: 'And our NOC monitors production systems twenty-four seven, without fail.', pauseMs: 0 },
+    ],
     voiceLang: 'en-GB',
-    voicePitch: 0.78,
-    voiceRate: 0.94,
+    voicePitch: 0.82,
+    voiceRate: 0.92,
   },
   {
     id: 'vox-core',
@@ -53,11 +59,14 @@ const TEAM_MEMBERS: TeamMember[] = [
     accent: 'cyan',
     bio: 'Specializes in sub-320ms autonomous voice receptionists, outbound SDR engines, SIP trunking, and compliant TCPA/GDPR/TRAI call orchestration.',
     skills: ['Deepgram Nova-2', 'ElevenLabs', 'Vapi / Twilio'],
-    voiceScript:
-      'Hey there! I am Vox Core, powering sub-three-hundred-millisecond neural voice receptionists and outbound SDR agents across North America, Europe, the GCC, and India.',
+    voiceClauses: [
+      { text: 'Hey! I am Vox Core.', pauseMs: 260 },
+      { text: 'We engineer ultra-fast, natural voice receptionists and outbound SDR agents.', pauseMs: 300 },
+      { text: 'They book meetings, qualify leads, and stay compliant across the US, Europe, the GCC, and India.', pauseMs: 0 },
+    ],
     voiceLang: 'en-US',
-    voicePitch: 1.12,
-    voiceRate: 1.03,
+    voicePitch: 1.08,
+    voiceRate: 1.0,
   },
   {
     id: 'neural-lab',
@@ -70,11 +79,14 @@ const TEAM_MEMBERS: TeamMember[] = [
     accent: 'purple',
     bio: 'Deploys VPC-isolated open-weight LLMs, hybrid Qdrant/pgvector RAG pipelines, PII redaction guardrails, and document OCR intelligence.',
     skills: ['Llama 3.3', 'LangGraph + MCP', 'Qdrant RAG'],
-    voiceScript:
-      'Welcome to Neural Lab. We deploy private, air-gapped large language models and citation-backed RAG pipelines inside your own cloud VPC with zero data leakage.',
+    voiceClauses: [
+      { text: 'Welcome to Neural Lab.', pauseMs: 280 },
+      { text: 'We deploy private, air-gapped large language models directly inside your own cloud VPC.', pauseMs: 330 },
+      { text: 'Zero data leakage, full citations, and complete audit control.', pauseMs: 0 },
+    ],
     voiceLang: 'en-GB',
-    voicePitch: 1.04,
-    voiceRate: 0.98,
+    voicePitch: 1.02,
+    voiceRate: 0.96,
   },
   {
     id: 'cloud-grid',
@@ -87,11 +99,14 @@ const TEAM_MEMBERS: TeamMember[] = [
     accent: 'cyan',
     bio: 'Architects high-throughput Next.js portals, PostgreSQL RLS SaaS backends, AI-native mobile apps, and FinOps-optimized cloud infrastructure.',
     skills: ['Next.js', 'PostgreSQL', 'Terraform IaC'],
-    voiceScript:
-      'Hello from Cloud Grid. We build hyper-scalable Next.js SaaS platforms, multi-tenant PostgreSQL backends, and automated cloud infrastructure engineered for ninety-nine point nine nine percent uptime.',
+    voiceClauses: [
+      { text: 'Hello from Cloud Grid.', pauseMs: 270 },
+      { text: 'We build fast Next.js SaaS platforms, multi-tenant Postgres backends, and automated cloud stacks.', pauseMs: 320 },
+      { text: 'Engineered cleanly for ninety-nine point nine nine percent uptime.', pauseMs: 0 },
+    ],
     voiceLang: 'en-IN',
     voicePitch: 0.96,
-    voiceRate: 1.0,
+    voiceRate: 0.98,
   },
   {
     id: 'gov-desk',
@@ -104,66 +119,147 @@ const TEAM_MEMBERS: TeamMember[] = [
     accent: 'gold',
     bio: 'Manages e-Stamped NDAs, IP transfer agreements, GDPR/HIPAA/DPDP compliance, 0% GST Export LUT invoicing, and Skydo ACH/SEPA settlements.',
     skills: ['GDPR / DPDP', '0% GST LUT', 'e-FIRA / W-8BEN-E'],
-    voiceScript:
-      'Good day, this is Gov Desk. We ensure every engagement is backed by e-stamped NDAs, hundred percent client IP transfer, GDPR and DPDP compliance, and seamless zero-percent GST export billing.',
+    voiceClauses: [
+      { text: 'Hi, this is Gov Desk.', pauseMs: 280 },
+      { text: 'Every client engagement comes backed by e-stamped NDAs and full IP ownership transfer.', pauseMs: 320 },
+      { text: 'Plus smooth GDPR, DPDP, and zero-percent GST export billing.', pauseMs: 0 },
+    ],
     voiceLang: 'en-IN',
-    voicePitch: 1.08,
-    voiceRate: 0.96,
+    voicePitch: 1.06,
+    voiceRate: 0.95,
   },
 ];
 
+function pickNaturalVoice(lang: string, unitId: string): SpeechSynthesisVoice | undefined {
+  const voices = window.speechSynthesis.getVoices();
+  if (!voices.length) return undefined;
+
+  const qualityScore = (v: SpeechSynthesisVoice) => {
+    const n = v.name.toLowerCase();
+    let score = 0;
+    if (n.includes('natural')) score += 60;
+    if (n.includes('online')) score += 30;
+    if (n.includes('google')) score += 25;
+    if (
+      n.includes('aria') ||
+      n.includes('jenny') ||
+      n.includes('guy') ||
+      n.includes('ryan') ||
+      n.includes('sonia') ||
+      n.includes('libby') ||
+      n.includes('neerja') ||
+      n.includes('prabhat') ||
+      n.includes('samantha') ||
+      n.includes('daniel')
+    ) {
+      score += 20;
+    }
+    if (v.lang.toLowerCase().startsWith(lang.toLowerCase())) score += 40;
+    else if (v.lang.toLowerCase().startsWith('en')) score += 10;
+    return score;
+  };
+
+  const ranked = [...voices]
+    .filter((v) => v.lang.toLowerCase().startsWith('en'))
+    .sort((a, b) => qualityScore(b) - qualityScore(a));
+
+  if (!ranked.length) return voices[0];
+
+  const offsetMap: Record<string, number> = {
+    'ava-cmd': 0,
+    'sentinel-01': 1,
+    'vox-core': 2,
+    'neural-lab': 3,
+    'cloud-grid': 4,
+    'gov-desk': 5,
+  };
+  const topPool = ranked.slice(0, Math.min(6, ranked.length));
+  return topPool[(offsetMap[unitId] ?? 0) % topPool.length];
+}
+
 export default function TeamPage() {
   const [speakingId, setSpeakingId] = useState<string | null>(null);
+  const [wordBeat, setWordBeat] = useState(0);
+  const pauseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const runTokenRef = useRef(0);
 
-  useEffect(() => {
-    return () => {
-      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      }
-    };
+  const stopAllSpeech = useCallback(() => {
+    runTokenRef.current += 1;
+    if (pauseTimerRef.current) {
+      clearTimeout(pauseTimerRef.current);
+      pauseTimerRef.current = null;
+    }
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    setSpeakingId(null);
+    setWordBeat(0);
   }, []);
 
-  const handleToggleSpeak = (member: TeamMember) => {
-    if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
-
-    if (speakingId === member.id) {
-      window.speechSynthesis.cancel();
-      setSpeakingId(null);
-      return;
+  useEffect(() => {
+    // Pre-warm voices list in Chromium
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.getVoices();
     }
+    return () => stopAllSpeech();
+  }, [stopAllSpeech]);
 
-    window.speechSynthesis.cancel();
-    setSpeakingId(member.id);
+  const startSpeaking = useCallback(
+    (member: TeamMember) => {
+      if (typeof window === 'undefined' || !('speechSynthesis' in window)) return;
 
-    const voices = window.speechSynthesis.getVoices();
-    const langPrefix = member.voiceLang.toLowerCase();
-    const matchingVoices = voices.filter((v) => v.lang.toLowerCase().startsWith(langPrefix));
-    const fallbackVoices = voices.filter((v) => v.lang.toLowerCase().startsWith('en'));
-    const pool = matchingVoices.length > 0 ? matchingVoices : fallbackVoices;
+      stopAllSpeech();
+      const token = runTokenRef.current;
+      setSpeakingId(member.id);
 
-    // Pick a distinct voice index per unit when multiple voices exist
-    const idxMap: Record<string, number> = {
-      'ava-cmd': 0,
-      'sentinel-01': 1,
-      'vox-core': 2,
-      'neural-lab': 3,
-      'cloud-grid': 4,
-      'gov-desk': 5,
-    };
-    const chosenVoice =
-      pool.length > 0 ? pool[(idxMap[member.id] ?? 0) % pool.length] : undefined;
+      const chosenVoice = pickNaturalVoice(member.voiceLang, member.id);
+      let clauseIdx = 0;
 
-    const utter = new SpeechSynthesisUtterance(member.voiceScript);
-    utter.lang = member.voiceLang;
-    if (chosenVoice) utter.voice = chosenVoice;
-    utter.pitch = member.voicePitch;
-    utter.rate = member.voiceRate;
+      const speakClause = () => {
+        if (runTokenRef.current !== token) return;
+        const clause = member.voiceClauses[clauseIdx];
+        if (!clause) {
+          setSpeakingId(null);
+          return;
+        }
 
-    utter.onend = () => setSpeakingId(null);
-    utter.onerror = () => setSpeakingId(null);
+        const utter = new SpeechSynthesisUtterance(clause.text);
+        utter.lang = member.voiceLang;
+        if (chosenVoice) utter.voice = chosenVoice;
 
-    window.speechSynthesis.speak(utter);
-  };
+        // Slight organic micro-variation across clauses so cadence feels human
+        utter.pitch = member.voicePitch + (clauseIdx === 1 ? 0.02 : clauseIdx === 2 ? -0.02 : 0);
+        utter.rate = member.voiceRate + (clauseIdx === 0 ? -0.03 : 0);
+
+        utter.onboundary = () => {
+          if (runTokenRef.current === token) {
+            setWordBeat((b) => b + 1);
+          }
+        };
+
+        utter.onend = () => {
+          if (runTokenRef.current !== token) return;
+          clauseIdx += 1;
+          if (clauseIdx < member.voiceClauses.length) {
+            pauseTimerRef.current = setTimeout(speakClause, clause.pauseMs);
+          } else {
+            setSpeakingId(null);
+          }
+        };
+
+        utter.onerror = () => {
+          if (runTokenRef.current === token) {
+            setSpeakingId(null);
+          }
+        };
+
+        window.speechSynthesis.speak(utter);
+      };
+
+      speakClause();
+    },
+    [stopAllSpeech]
+  );
 
   return (
     <SubPageShell active="team">
@@ -181,11 +277,11 @@ export default function TeamPage() {
             The Autonomous Units Behind <span className="gold-gradient-text">AVA Intelligence</span>.
           </h1>
           <p className="text-slate-300 text-base leading-relaxed">
-            Click any 3D unit card below — each avatar comes alive with its own unique voice
-            profile and introduces what it builds at Avatek Global Technologies.
+            Hover or tap any 3D unit card — each avatar responds with natural clause-paced voice
+            delivery, word-synced 3D motion, and its own distinct personality.
           </p>
           <div className="inline-flex items-center gap-2 text-xs font-mono text-amber-300/90 bg-amber-500/10 border border-amber-500/20 px-3 py-1.5 rounded-lg">
-            <Volume2 className="w-3.5 h-3.5" /> Tip: Click any card or &ldquo;Play Voice Intro&rdquo; — turn your sound on!
+            <Volume2 className="w-3.5 h-3.5" /> Hover on desktop or tap on mobile — click the top-right icon anytime to stop.
           </div>
         </motion.section>
 
@@ -196,7 +292,9 @@ export default function TeamPage() {
               member={member}
               index={idx}
               isSpeaking={speakingId === member.id}
-              onToggleSpeak={handleToggleSpeak}
+              wordBeat={speakingId === member.id ? wordBeat : 0}
+              onStartSpeak={startSpeaking}
+              onStopSpeak={stopAllSpeech}
             />
           ))}
         </section>
