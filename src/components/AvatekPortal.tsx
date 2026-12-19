@@ -565,12 +565,13 @@ export default function AvatekPortal({
             </div>
           </a>
 
-          <nav className="hidden lg:flex items-center gap-7 text-xs font-medium text-slate-300">
+          <nav className="hidden lg:flex items-center gap-5 text-xs font-medium text-slate-300">
             <a href="#sandbox" className="hover:text-amber-300 transition">Voice Sandbox</a>
-            <a href="#solutions" className="hover:text-amber-300 transition">25-AI Portfolio</a>
-            <a href="#pilot" className="hover:text-amber-300 transition">$499 Pilot</a>
-            <a href="#roi" className="hover:text-amber-300 transition">ROI Simulator</a>
-            <a href="#global" className="hover:text-amber-300 transition">Global Desks</a>
+            <a href="#solutions" className="hover:text-amber-300 transition">Portfolio</a>
+            <a href="#roi" className="hover:text-amber-300 transition">ROI</a>
+            <Link href="/about" className="hover:text-amber-300 transition">About</Link>
+            <Link href="/team" className="hover:text-amber-300 transition">Core Team</Link>
+            <Link href="/contact" className="hover:text-amber-300 transition">Contact</Link>
           </nav>
 
           <div className="hidden lg:flex items-center gap-2.5">
@@ -639,6 +640,11 @@ export default function AvatekPortal({
                   <a href="#pilot" onClick={() => setMobileMenuOpen(false)}>03. $499 Pilot &amp; Retainers →</a>
                   <a href="#roi" onClick={() => setMobileMenuOpen(false)}>04. Enterprise ROI Simulator →</a>
                   <a href="#global" onClick={() => setMobileMenuOpen(false)}>05. Sovereign Global Desks →</a>
+                  <div className="pt-2 mt-1 border-t border-white/10 flex flex-col gap-3">
+                    <Link href="/about" onClick={() => setMobileMenuOpen(false)} className="text-amber-300">About Us →</Link>
+                    <Link href="/team" onClick={() => setMobileMenuOpen(false)} className="text-amber-300">Core Team →</Link>
+                    <Link href="/contact" onClick={() => setMobileMenuOpen(false)} className="text-amber-300">Contact Us →</Link>
+                  </div>
                 </div>
               </div>
               <div className="space-y-2.5">
@@ -1379,6 +1385,9 @@ export default function AvatekPortal({
               <a href="#solutions" className="hover:text-amber-300 transition">25-AI Enterprise Portfolio</a>
               <a href="#pilot" className="hover:text-amber-300 transition">$499 7-Day Live Pilot</a>
               <a href="#roi" className="hover:text-amber-300 transition">Enterprise ROI Simulator</a>
+              <Link href="/about" className="hover:text-amber-300 transition">About Us</Link>
+              <Link href="/team" className="hover:text-amber-300 transition">Core Team</Link>
+              <Link href="/contact" className="hover:text-amber-300 transition">Contact Us</Link>
             </div>
           </div>
 
