@@ -9,66 +9,72 @@ import TeamCard3D, { type TeamMember } from '@/components/TeamCard3D';
 
 const TEAM_MEMBERS: TeamMember[] = [
   {
-    id: 'shatadal',
-    name: 'Shatadal',
-    role: 'CMD • Principal AI & Strategy Lead',
+    id: 'ava-cmd',
+    name: 'AVA-CMD',
+    role: 'Principal AI & Strategy Command',
     division: 'Executive Leadership',
-    initials: 'SS',
+    initials: 'AC',
+    avatar: '/avatars/cmd-avatar.jpg',
     email: 'global@avatek.ai',
     accent: 'gold',
-    bio: 'Leads enterprise AI transformation roadmaps, sovereign architecture strategy, and global client delivery across North America, Europe, and the GCC.',
+    bio: 'Directs enterprise AI transformation roadmaps, sovereign architecture strategy, and global delivery across North America, Europe, and the GCC.',
     skills: ['AI Strategy', 'Fractional CAIO', 'Enterprise Architecture'],
   },
   {
-    id: 'ashiqur',
-    name: 'Ashiqur Rahaman',
-    role: 'Cybersecurity, VAPT & NOC Lead',
+    id: 'sentinel-01',
+    name: 'SENTINEL-01',
+    role: 'Cybersecurity, VAPT & NOC Core',
     division: 'Cyber Defense & NOC',
-    initials: 'AR',
+    initials: 'S1',
+    avatar: '/avatars/sentinel-avatar.jpg',
     email: 'noc@avatek.ai',
     accent: 'emerald',
-    bio: 'Directs OWASP LLM Top-10 security hardening, penetration testing audits, and 24/7 managed NOC SLA monitoring from our Kolkata hub.',
+    bio: 'Leads OWASP LLM Top-10 security hardening, penetration testing audits, and 24/7 managed NOC SLA monitoring from our Kolkata hub.',
     skills: ['VAPT Audits', 'Zero-Trust', '24/7 NOC'],
   },
   {
-    id: 'voice-pod',
-    name: 'Neural Voice Pod',
-    role: 'Voice AI & Telephony Engineering',
+    id: 'vox-core',
+    name: 'VOX-CORE',
+    role: 'Voice AI & Telephony Division',
     division: 'Agentic Voice Edge',
-    initials: 'NV',
+    initials: 'VX',
+    avatar: '/avatars/vox-avatar.jpg',
     email: 'enterprise@avatek.ai',
     accent: 'cyan',
     bio: 'Specializes in sub-320ms autonomous voice receptionists, outbound SDR engines, SIP trunking, and compliant TCPA/GDPR/TRAI call orchestration.',
     skills: ['Deepgram Nova-2', 'ElevenLabs', 'Vapi / Twilio'],
   },
   {
-    id: 'llm-pod',
-    name: 'Sovereign LLM Pod',
-    role: 'Private Models & Air-Gapped RAG',
+    id: 'neural-lab',
+    name: 'NEURAL-LAB',
+    role: 'Private LLMs & Air-Gapped RAG',
     division: 'Applied AI R&D',
-    initials: 'SL',
+    initials: 'NL',
+    avatar: '/avatars/neural-avatar.jpg',
     email: 'enterprise@avatek.ai',
     accent: 'purple',
     bio: 'Deploys VPC-isolated open-weight LLMs, hybrid Qdrant/pgvector RAG pipelines, PII redaction guardrails, and document OCR intelligence.',
     skills: ['Llama 3.3', 'LangGraph + MCP', 'Qdrant RAG'],
   },
   {
-    id: 'saas-pod',
-    name: 'AVA Cloud & SaaS Pod',
-    role: 'Full-Stack Multi-Tenant Engineering',
+    id: 'cloud-grid',
+    name: 'CLOUD-GRID',
+    role: 'Full-Stack Multi-Tenant SaaS',
     division: 'SaaS & DevSecOps',
-    initials: 'SC',
+    initials: 'CG',
+    avatar: '/avatars/cloud-avatar.jpg',
     email: 'sales@avatek.ai',
     accent: 'cyan',
     bio: 'Architects high-throughput Next.js portals, PostgreSQL RLS SaaS backends, AI-native mobile apps, and FinOps-optimized cloud infrastructure.',
     skills: ['Next.js', 'PostgreSQL', 'Terraform IaC'],
   },
   {
-    id: 'legal-finance',
-    name: 'Global Compliance & Treasury',
+    id: 'gov-desk',
+    name: 'GOV-DESK',
     role: 'Export Governance, Legal & Billing',
     division: 'Corporate Operations',
-    initials: 'GC',
+    initials: 'GD',
+    avatar: '/avatars/gov-avatar.jpg',
     email: 'finance@avatek.ai',
     accent: 'gold',
     bio: 'Manages e-Stamped NDAs, IP transfer agreements, GDPR/HIPAA/DPDP compliance, 0% GST Export LUT invoicing, and Skydo ACH/SEPA settlements.',
@@ -87,14 +93,14 @@ export default function TeamPage() {
           className="max-w-3xl space-y-4"
         >
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-sky-500/30 bg-sky-500/10 text-sky-300 text-[11px] font-mono uppercase tracking-wider">
-            <Users className="w-3.5 h-3.5" /> Core Leadership &amp; Engineering Pods
+            <Users className="w-3.5 h-3.5" /> Core Units &amp; AI Engineering Pods
           </span>
           <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-            The Minds Behind <span className="gold-gradient-text">AVA Intelligence</span>.
+            The Autonomous Units Behind <span className="gold-gradient-text">AVA Intelligence</span>.
           </h1>
           <p className="text-slate-300 text-base leading-relaxed">
-            Senior architects, security specialists, and full-stack AI pods operating 24/7 from
-            New Town Ecospace Hub, Kolkata — hover any card to inspect the 3D holographic profile.
+            Privacy-first anonymous engineering pods operating 24/7 from New Town Ecospace Hub,
+            Kolkata — hover any 3D avatar card to interact with the holographic tilt effect.
           </p>
         </motion.section>
 

@@ -9,6 +9,7 @@ export interface TeamMember {
   role: string;
   division: string;
   initials: string;
+  avatar: string;
   email: string;
   accent: 'gold' | 'cyan' | 'emerald' | 'purple';
   bio: string;
@@ -130,10 +131,14 @@ export default function TeamCard3D({
                 />
               </motion.svg>
               <div
-                className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${style.core} flex items-center justify-center text-slate-950 font-black text-lg tracking-wider shadow-lg`}
-                style={{ transform: 'translateZ(24px)' }}
+                className={`relative w-20 h-20 rounded-full p-[2px] bg-gradient-to-br ${style.core} shadow-lg shadow-black/50`}
+                style={{ transform: 'translateZ(26px)' }}
               >
-                {member.initials}
+                <img
+                  src={member.avatar}
+                  alt={member.name}
+                  className="w-full h-full rounded-full object-cover bg-[#0B0D13]"
+                />
               </div>
             </div>
           </div>
