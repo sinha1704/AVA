@@ -1069,11 +1069,14 @@ export default function AvatekPortal({
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {filteredSolutions.map((sol) => (
+            {filteredSolutions.map((sol, idx) => (
               <motion.div
                 key={sol.id}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.35, delay: Math.min(idx * 0.04, 0.3) }}
                 whileHover={{ y: -4 }}
-                transition={{ duration: 0.2 }}
                 className="rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.05] hover:border-amber-500/40 p-5 flex flex-col justify-between transition"
               >
                 <div>
