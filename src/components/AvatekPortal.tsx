@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import NeuralCanvas from './NeuralCanvas';
 import ArchitecturePipeline from './ArchitecturePipeline';
+import VoiceOrb from './VoiceOrb';
 import {
   Phone,
   Sparkles,
@@ -266,26 +267,67 @@ export default function AvatekPortal({
       return;
     }
 
-    const sentences = [
-      'Hello, this is AVA, your enterprise voice assistant from Avatek Global Technologies.',
-      'I can qualify inbound leads, book executive briefings, and sync directly with your CRM in real time.',
-      'How may I assist your team today?',
-    ];
-    setSandboxLog(`[LIVE BROWSER PREVIEW] AVA: "${sentences.join(' ')}"`);
+    const marketScripts: Record<'US' | 'EU' | 'GCC' | 'IN', { lang: string; label: string; lines: string[] }> = {
+      US: {
+        lang: 'en-US',
+        label: 'USA / North America (en-US)',
+        lines: [
+          'Hello, this is AVA, your enterprise voice assistant from Avatek Global Technologies.',
+          'I can qualify inbound leads, book executive briefings, and sync directly with HubSpot or Salesforce in real time.',
+          'How may I assist your team today?',
+        ],
+      },
+      EU: {
+        lang: 'en-GB',
+        label: 'UK & Europe (en-GB)',
+        lines: [
+          'Good day, this is AVA from Avatek Global Technologies, operating under GDPR and EU AI Act alignment.',
+          'I handle executive triage, multilingual routing, and zero-retention workflow orchestration.',
+          'How may I support your European desk today?',
+        ],
+      },
+      GCC: {
+        lang: 'en-GB',
+        label: 'UAE & GCC (en-GB)',
+        lines: [
+          'Welcome, this is AVA, your executive concierge from Avatek Global Technologies.',
+          'I assist enterprise teams across Dubai and Riyadh with 24/7 qualification, WhatsApp Flows, and instant scheduling.',
+          'How may I assist you today?',
+        ],
+      },
+      IN: {
+        lang: 'en-IN',
+        label: 'India Enterprise (en-IN)',
+        lines: [
+          'Hello, this is AVA from Avatek Global Technologies, New Town Ecospace Hub, Kolkata.',
+          'I help enterprise teams automate voice reception, WhatsApp onboarding, and DPDP-compliant workflows.',
+          'How can I assist your organization today?',
+        ],
+      },
+    };
+
+    const selected = marketScripts[market];
+    const sentences = selected.lines;
+    setSandboxLog(`[LIVE BROWSER PREVIEW • ${selected.label}] AVA: "${sentences.join(' ')}"`);
     setIsSpeaking(true);
 
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
       const voices = window.speechSynthesis.getVoices();
+      const langPrefix = selected.lang.toLowerCase();
       const preferredVoice =
         voices.find(
           (v) =>
-            v.lang.startsWith('en') &&
+            v.lang.toLowerCase().startsWith(langPrefix) &&
             (v.name.includes('Natural') ||
               v.name.includes('Google') ||
               v.name.includes('Aria') ||
-              v.name.includes('Jenny'))
-        ) || voices.find((v) => v.lang.startsWith('en'));
+              v.name.includes('Jenny') ||
+              v.name.includes('Neerja') ||
+              v.name.includes('Sonia'))
+        ) ||
+        voices.find((v) => v.lang.toLowerCase().startsWith(langPrefix)) ||
+        voices.find((v) => v.lang.startsWith('en'));
 
       let idx = 0;
       const speakNext = () => {
@@ -294,6 +336,7 @@ export default function AvatekPortal({
           return;
         }
         const utter = new SpeechSynthesisUtterance(sentences[idx]);
+        utter.lang = selected.lang;
         if (preferredVoice) utter.voice = preferredVoice;
         utter.rate = 0.98;
         utter.pitch = 1.02;
@@ -334,11 +377,17 @@ export default function AvatekPortal({
       });
       const data = await res.json();
       if (!res.ok) {
-        setSandboxLog(`[ERROR] ${data.error || 'Failed to send OTP'}`);
+        setSandboxLog(`[VALIDATION] ${data.error || 'Please check your number and consent.'}`);
+      } else if (data.liveTelephony === false) {
+        const msg =
+          data.message ||
+          'Live Telephony Sandbox activates on 1 Jan 2027 — try Free Browser Voice Preview or Book Executive Demo below.';
+        setSandboxLog(`[TELEPHONY SCHEDULED] ${msg}`);
+        triggerToast(msg, 'success');
       } else {
         setOtpSessionId(data.sessionId);
-        setDemoOtpHint(data.demoOtp);
-        setSandboxLog(`[OTP DISPATCHED] ${data.message} (Sandbox Test Code: ${data.demoOtp})`);
+        setDemoOtpHint(data.demoOtp || null);
+        setSandboxLog(`[OTP DISPATCHED] ${data.message}`);
       }
     } catch {
       setSandboxLog('[ERROR] Network error while dispatching OTP.');
@@ -654,7 +703,7 @@ export default function AvatekPortal({
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.98 }}
                 href="#sandbox"
-                className="px-6 py-3.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-sm inline-flex items-center gap-2 shadow-lg shadow-sky-500/20"
+                className="cyan-btn px-6 py-3.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-sm inline-flex items-center gap-2 shadow-lg shadow-sky-500/20"
               >
                 <Phone className="w-4 h-4" />
                 Test 10-Second AI Voice Agent
@@ -787,7 +836,10 @@ export default function AvatekPortal({
           <ArchitecturePipeline />
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 rounded-2xl border border-white/10 bg-white/[0.02] backdrop-blur-md p-5">
             <div>
-              <div className="text-[11px] font-mono text-slate-400 uppercase">Edge Voice Latency</div>
+              <div className="text-[11px] font-mono text-slate-400 uppercase flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                Edge Voice Latency
+              </div>
               <div className="text-2xl font-bold tabular-nums text-sky-400 mt-0.5">
                 {settingsMap.edge_latency_ms || '312ms'}
               </div>
@@ -797,7 +849,10 @@ export default function AvatekPortal({
               <div className="text-2xl font-bold tabular-nums text-emerald-400 mt-0.5">84.0%</div>
             </div>
             <div>
-              <div className="text-[11px] font-mono text-slate-400 uppercase">Production Blueprints</div>
+              <div className="text-[11px] font-mono text-slate-400 uppercase flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+                Production Blueprints
+              </div>
               <div className="text-2xl font-bold tabular-nums text-amber-400 mt-0.5">
                 {initialSolutions.length} Active
               </div>
@@ -982,24 +1037,27 @@ export default function AvatekPortal({
                 </span>
               </div>
 
-              {/* Animated Waveform */}
-              <div className="flex items-center justify-center gap-1.5 h-12 mb-3">
-                {[0.4, 0.8, 0.5, 1, 0.6, 0.9, 0.4, 0.7, 0.5, 0.85].map((h, i) => (
-                  <motion.div
-                    key={i}
-                    animate={
-                      isSpeaking
-                        ? { scaleY: [0.3, h, 0.3] }
-                        : { scaleY: 0.25 }
-                    }
-                    transition={{
-                      repeat: isSpeaking ? Infinity : 0,
-                      duration: 0.6,
-                      delay: i * 0.06,
-                    }}
-                    className="w-1.5 h-10 rounded-full bg-gradient-to-t from-sky-500 to-amber-400 origin-center"
-                  />
-                ))}
+              {/* Interactive 3D Liquid Voice Orb */}
+              <div className="flex flex-col items-center justify-center my-1">
+                <VoiceOrb active={isSpeaking || Boolean(otpSessionId)} />
+                <div className="flex items-center justify-center gap-1 h-5 mt-1">
+                  {[0.4, 0.85, 0.55, 1, 0.65, 0.9, 0.45, 0.75, 0.5, 0.85].map((h, i) => (
+                    <motion.div
+                      key={i}
+                      animate={
+                        isSpeaking
+                          ? { scaleY: [0.3, h, 0.3] }
+                          : { scaleY: 0.25 }
+                      }
+                      transition={{
+                        repeat: isSpeaking ? Infinity : 0,
+                        duration: 0.55,
+                        delay: i * 0.05,
+                      }}
+                      className="w-1 h-5 rounded-full bg-gradient-to-t from-sky-400 to-amber-300 origin-center"
+                    />
+                  ))}
+                </div>
               </div>
 
               <div className="font-mono text-xs leading-relaxed text-slate-300 bg-black/50 p-4 rounded-xl border border-white/5 min-h-[110px]">
@@ -1056,7 +1114,12 @@ export default function AvatekPortal({
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.35, delay: Math.min(idx * 0.04, 0.3) }}
                 whileHover={{ y: -4 }}
-                className="rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.05] hover:border-amber-500/40 p-5 flex flex-col justify-between transition"
+                onMouseMove={(e) => {
+                  const rect = e.currentTarget.getBoundingClientRect();
+                  e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+                  e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+                }}
+                className="solution-spotlight-card rounded-2xl border border-white/10 bg-white/[0.03] hover:bg-white/[0.05] hover:border-amber-500/40 p-5 flex flex-col justify-between transition"
               >
                 <div>
                   <div className="flex items-center justify-between text-xs mb-3">

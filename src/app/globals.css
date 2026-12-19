@@ -125,3 +125,85 @@ body {
 .gold-btn:hover::after {
   animation: shimmer-sweep 0.75s ease forwards;
 }
+
+.gold-btn,
+.cyan-btn {
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease, box-shadow 0.2s ease;
+  will-change: transform;
+}
+
+.gold-btn:hover,
+.cyan-btn:hover {
+  transform: translateY(-2px);
+}
+
+.gold-btn:active,
+.cyan-btn:active {
+  transform: translateY(0);
+}
+
+/* GPU-only data pulse along Architecture Pipeline connectors */
+@keyframes pipeline-pulse {
+  0% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(220%);
+    opacity: 0;
+  }
+}
+
+.pipeline-pulse {
+  animation: pipeline-pulse 1.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* GPU-only breathing halo for Voice Orb */
+@keyframes orb-breathe {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.12);
+    opacity: 0.75;
+  }
+}
+
+.orb-breathe {
+  animation: orb-breathe 2.6s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Zero-re-render radial cursor spotlight on 25-Solution cards */
+.solution-spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.solution-spotlight-card::before {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(212, 175, 55, 0.14),
+    rgba(56, 189, 248, 0.05) 45%,
+    transparent 75%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.solution-spotlight-card:hover::before {
+  opacity: 1;
+}
