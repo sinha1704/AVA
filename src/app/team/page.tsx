@@ -180,7 +180,9 @@ function pickNaturalVoice(lang: string, unitId: string): SpeechSynthesisVoice | 
 export default function TeamPage() {
   const [speakingId, setSpeakingId] = useState<string | null>(null);
   const [wordBeat, setWordBeat] = useState(0);
+  const [audioUnlocked, setAudioUnlocked] = useState(false);
   const pauseTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const beatTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const runTokenRef = useRef(0);
 
   const stopAllSpeech = useCallback(() => {
@@ -188,6 +190,10 @@ export default function TeamPage() {
     if (pauseTimerRef.current) {
       clearTimeout(pauseTimerRef.current);
       pauseTimerRef.current = null;
+    }
+    if (beatTimerRef.current) {
+      clearInterval(beatTimerRef.current);
+      beatTimerRef.current = null;
     }
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
@@ -197,11 +203,15 @@ export default function TeamPage() {
   }, []);
 
   useEffect(() => {
-    // Pre-warm voices list in Chromium
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.getVoices();
     }
-    return () => stopAllSpeech();
+    const markUnlocked = () => setAudioUnlocked(true);
+    window.addEventListener('pointerdown', markUnlocked, { once: true });
+    return () => {
+      window.removeEventListener('pointerdown', markUnlocked);
+      stopAllSpeech();
+    };
   }, [stopAllSpeech]);
 
   const startSpeaking = useCallback(
@@ -212,6 +222,14 @@ export default function TeamPage() {
       const token = runTokenRef.current;
       setSpeakingId(member.id);
 
+      // Guaranteed syllable-cadence driver so animation never freezes even when
+      // a browser voice does not emit speechSynthesis.onboundary events
+      beatTimerRef.current = setInterval(() => {
+        if (runTokenRef.current === token) {
+          setWordBeat((b) => b + 1);
+        }
+      }, 170);
+
       const chosenVoice = pickNaturalVoice(member.voiceLang, member.id);
       let clauseIdx = 0;
 
@@ -219,7 +237,7 @@ export default function TeamPage() {
         if (runTokenRef.current !== token) return;
         const clause = member.voiceClauses[clauseIdx];
         if (!clause) {
-          setSpeakingId(null);
+          stopAllSpeech();
           return;
         }
 
@@ -227,7 +245,6 @@ export default function TeamPage() {
         utter.lang = member.voiceLang;
         if (chosenVoice) utter.voice = chosenVoice;
 
-        // Slight organic micro-variation across clauses so cadence feels human
         utter.pitch = member.voicePitch + (clauseIdx === 1 ? 0.02 : clauseIdx === 2 ? -0.02 : 0);
         utter.rate = member.voiceRate + (clauseIdx === 0 ? -0.03 : 0);
 
@@ -243,13 +260,13 @@ export default function TeamPage() {
           if (clauseIdx < member.voiceClauses.length) {
             pauseTimerRef.current = setTimeout(speakClause, clause.pauseMs);
           } else {
-            setSpeakingId(null);
+            stopAllSpeech();
           }
         };
 
         utter.onerror = () => {
           if (runTokenRef.current === token) {
-            setSpeakingId(null);
+            stopAllSpeech();
           }
         };
 
@@ -260,6 +277,16 @@ export default function TeamPage() {
     },
     [stopAllSpeech]
   );
+
+  const handleUnlockAudio = () => {
+    setAudioUnlocked(true);
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.getVoices();
+      const silent = new SpeechSynthesisUtterance('');
+      silent.volume = 0;
+      window.speechSynthesis.speak(silent);
+    }
+  };
 
   return (
     <SubPageShell active="team">
@@ -280,9 +307,20 @@ export default function TeamPage() {
             Hover or tap any 3D unit card — each avatar responds with natural clause-paced voice
             delivery, word-synced 3D motion, and its own distinct personality.
           </p>
-          <div className="inline-flex items-center gap-2 text-xs font-mono text-amber-300/90 bg-amber-500/10 border border-amber-500/20 px-3 py-1.5 rounded-lg">
-            <Volume2 className="w-3.5 h-3.5" /> Hover on desktop or tap on mobile — click the top-right icon anytime to stop.
-          </div>
+          <button
+            type="button"
+            onClick={handleUnlockAudio}
+            className={`inline-flex items-center gap-2 text-xs font-mono px-3.5 py-2 rounded-xl border transition ${
+              audioUnlocked
+                ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300'
+                : 'border-amber-500/40 bg-amber-500/15 text-amber-300 hover:bg-amber-500/25'
+            }`}
+          >
+            <Volume2 className="w-3.5 h-3.5" />
+            {audioUnlocked
+              ? 'Hover Voice Active — hover any card or tap play'
+              : 'Click once to Enable Hover Voice (required by browsers)'}
+          </button>
         </motion.section>
 
         <section className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">

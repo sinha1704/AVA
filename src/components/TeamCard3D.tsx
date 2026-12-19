@@ -248,6 +248,28 @@ export default function TeamCard3D({
                   alt={member.name}
                   className="w-full h-full rounded-full object-cover bg-[#0B0D13]"
                 />
+                {/* Live glowing voice-waveform overlay synced to syllable cadence */}
+                {isSpeaking && (
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-0 bottom-2 flex items-center justify-center gap-0.5"
+                  >
+                    {[0.35, 0.9, 0.6, 1, 0.45].map((h, i) => (
+                      <motion.span
+                        key={i}
+                        animate={{
+                          scaleY: [
+                            0.3,
+                            Math.min(1.2, h * (0.7 + ((wordBeat + i) % 3) * 0.25)),
+                            0.3,
+                          ],
+                        }}
+                        transition={{ repeat: Infinity, duration: 0.34, delay: i * 0.04 }}
+                        className="w-1 h-3 rounded-full bg-white/95 shadow-[0_0_8px_rgba(255,255,255,0.9)] origin-center"
+                      />
+                    ))}
+                  </div>
+                )}
               </div>
             </motion.div>
           </div>
