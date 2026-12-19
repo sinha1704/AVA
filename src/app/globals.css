@@ -207,3 +207,15 @@ body {
 .solution-spotlight-card:hover::before {
   opacity: 1;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .pipeline-pulse,
+  .orb-breathe {
+    animation: none !important;
+  }
+
+  .gold-btn:hover::after {
+    animation: none !important;
+  }
+}
