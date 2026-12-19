@@ -1353,6 +1353,27 @@ export default function AvatekPortal({
         </div>
       </footer>
 
+      {/* Floating Quick Action Pill */}
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 1 }}
+        className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full border border-white/10 bg-black/75 backdrop-blur-xl p-1.5 shadow-2xl"
+      >
+        <a
+          href="#"
+          className="px-3 py-1.5 rounded-full text-[11px] font-mono text-slate-300 hover:text-white hover:bg-white/10 transition"
+        >
+          ↑ Top
+        </a>
+        <button
+          onClick={() => setActiveModal('demo')}
+          className="gold-btn px-3.5 py-1.5 rounded-full text-[11px]"
+        >
+          Book Demo
+        </button>
+      </motion.div>
+
       {/* Solution Blueprint Modal */}
       <AnimatePresence>
         {selectedSolution && (
