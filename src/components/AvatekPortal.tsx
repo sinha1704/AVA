@@ -106,7 +106,7 @@ const HERO_SLIDES = [
     pill: '05 Global Hub',
     badge: 'Global Delivery • 0% GST Export LUT',
     title: 'Dedicated Global AI Engineering Pods & 24/7 NOC',
-    desc: 'Scale faster with senior AI Architects, white-label agency fulfillment, and fractional CAIO advisory from Salt Lake Sector V, Kolkata.',
+    desc: 'Scale faster with senior AI Architects, white-label agency fulfillment, and fractional CAIO advisory from New Town Ecospace Hub, Kolkata.',
     tags: ['5-Day Pod Spin-Up', '24/7 Kolkata NOC'],
     cta: 'Explore Global Desks',
     href: '#global',
