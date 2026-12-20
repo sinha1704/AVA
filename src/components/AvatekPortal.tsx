@@ -133,6 +133,7 @@ export default function AvatekPortal({
   const [currency, setCurrency] = useState<CurrencyCode>('USD');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const [heroTilt, setHeroTilt] = useState({ rx: 0, ry: 0 });
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 25 });
 
@@ -710,23 +711,22 @@ export default function AvatekPortal({
               SaaS—engineered in India for global enterprises across North America, Europe, and the GCC.
             </p>
 
-            <div className="flex flex-wrap gap-3.5 pt-2">
+            <div className="flex flex-wrap gap-3 pt-2">
               <motion.a
-                whileHover={{ scale: 1.03 }}
+                whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 href="#sandbox"
-                className="cyan-btn px-6 py-3.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-bold text-sm inline-flex items-center gap-2 shadow-lg shadow-sky-500/20"
+                className="cyan-btn px-4 py-2.5 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold text-xs inline-flex items-center gap-1.5 shadow-lg shadow-sky-500/15"
               >
-                <Phone className="w-4 h-4" />
+                <Phone className="w-3.5 h-3.5" />
                 Test 10-Second AI Voice Agent
               </motion.a>
               <motion.button
-                whileHover={{ scale: 1.03 }}
+                whileHover={{ scale: 1.02 }}
                 whileTap={{ scale: 0.98 }}
                 onClick={() => setActiveModal('billing')}
-                className="gold-btn px-6 py-3.5 rounded-xl text-sm inline-flex items-center gap-2 shadow-lg shadow-amber-500/20"
+                className="gold-btn px-4 py-2.5 rounded-xl text-xs inline-flex items-center gap-1.5 shadow-lg shadow-amber-500/15"
               >
-                <Zap className="w-4 h-4" />
                 Start $499 7-Day Pilot →
               </motion.button>
             </div>
@@ -751,14 +751,30 @@ export default function AvatekPortal({
             </div>
           </motion.div>
 
-          {/* Animated 5-Slide Pillar Card */}
+          {/* Animated 5-Slide Pillar Card with 3D Tilt & Conic Border Beam */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.15 }}
-            className="lg:col-span-5 relative rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.06] to-white/[0.02] backdrop-blur-xl p-7 space-y-5 shadow-2xl"
+            style={{ perspective: 1000 }}
+            className="lg:col-span-5 relative"
           >
-            <div className="pointer-events-none absolute -inset-0.5 rounded-3xl bg-gradient-to-r from-amber-500/20 via-sky-500/10 to-emerald-500/20 blur-xl opacity-50 -z-10" />
+            <div
+              onMouseMove={(e) => {
+                const r = e.currentTarget.getBoundingClientRect();
+                setHeroTilt({
+                  rx: (0.5 - (e.clientY - r.top) / r.height) * 8,
+                  ry: ((e.clientX - r.left) / r.width - 0.5) * 8,
+                });
+              }}
+              onMouseLeave={() => setHeroTilt({ rx: 0, ry: 0 })}
+              style={{
+                transform: `rotateX(${heroTilt.rx}deg) rotateY(${heroTilt.ry}deg)`,
+                transition: 'transform 0.2s cubic-bezier(0.22, 1, 0.36, 1)',
+              }}
+              className="hero-border-beam rounded-3xl p-[1px] shadow-2xl will-change-transform"
+            >
+              <div className="relative z-10 rounded-[23px] bg-[#0B0D13]/95 backdrop-blur-xl p-7 space-y-5">
             <div className="flex items-center justify-between text-xs text-slate-400">
               <span className="font-mono text-amber-400">{currentSlide.badge}</span>
               <div className="flex items-center gap-1.5">
@@ -849,6 +865,8 @@ export default function AvatekPortal({
                 />
               </div>
             )}
+              </div>
+            </div>
           </motion.div>
         </section>
 
@@ -1358,28 +1376,56 @@ export default function AvatekPortal({
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 space-y-2">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.35, delay: 0 }}
+              whileHover={{ y: -3 }}
+              className="rounded-2xl border border-white/10 bg-white/[0.03] hover:border-amber-500/35 p-5 space-y-2 transition"
+            >
               <div className="text-xs font-mono text-amber-400">🇮🇳 GLOBAL INNOVATION HUB</div>
               <h3 className="font-bold">11th Floor, Unit 5B-1116, Ecospace Business Towers</h3>
               <p className="text-xs text-slate-400">New Town, Kolkata – 700160, India • +91 33 4000 8900</p>
               <div className="font-mono text-xs text-emerald-400 pt-2">IST: {clocks.ist}</div>
-            </div>
+            </motion.div>
 
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 space-y-2">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.35, delay: 0.06 }}
+              whileHover={{ y: -3 }}
+              className="rounded-2xl border border-white/10 bg-white/[0.03] hover:border-sky-500/35 p-5 space-y-2 transition"
+            >
               <div className="text-xs font-mono text-sky-400">🇺🇸 NORTH AMERICA DESK</div>
               <h3 className="font-bold">USA &amp; Canada</h3>
               <p className="text-xs text-slate-400">Enterprise Remote Delivery</p>
               <div className="font-mono text-xs text-emerald-400 pt-2">EST: {clocks.est}</div>
-            </div>
+            </motion.div>
 
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 space-y-2">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.35, delay: 0.12 }}
+              whileHover={{ y: -3 }}
+              className="rounded-2xl border border-white/10 bg-white/[0.03] hover:border-sky-500/35 p-5 space-y-2 transition"
+            >
               <div className="text-xs font-mono text-sky-400">🇬🇧 🇪🇺 UK &amp; EUROPE DESK</div>
               <h3 className="font-bold">London &amp; Frankfurt</h3>
               <p className="text-xs text-slate-400">EU AI Act &amp; GDPR Desk</p>
               <div className="font-mono text-xs text-emerald-400 pt-2">GMT: {clocks.gmt}</div>
-            </div>
+            </motion.div>
 
-            <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-5 space-y-2">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.35, delay: 0.18 }}
+              whileHover={{ y: -3 }}
+              className="rounded-2xl border border-white/10 bg-white/[0.03] hover:border-emerald-500/35 p-5 space-y-2 transition"
+            >
               <div className="text-xs font-mono text-emerald-400">🇦🇪 🇸🇦 GCC MIDDLE EAST</div>
               <h3 className="font-bold">Dubai &amp; Riyadh</h3>
               <a
@@ -1391,7 +1437,7 @@ export default function AvatekPortal({
                 💬 GCC WhatsApp Concierge →
               </a>
               <div className="font-mono text-xs text-emerald-400 pt-2">GST: {clocks.gst}</div>
-            </div>
+            </motion.div>
           </div>
         </section>
       </main>

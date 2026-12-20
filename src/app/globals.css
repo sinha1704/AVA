@@ -240,3 +240,39 @@ body {
   -webkit-text-fill-color: transparent;
   animation: text-shimmer 6s ease infinite;
 }
+
+@keyframes border-beam-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.hero-border-beam {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-border-beam::before {
+  content: '';
+  position: absolute;
+  inset: -120%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 290deg,
+    rgba(247, 225, 160, 0.55) 325deg,
+    rgba(56, 189, 248, 0.55) 348deg,
+    transparent 360deg
+  );
+  animation: border-beam-spin 7s linear infinite;
+  will-change: transform;
+  z-index: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-border-beam::before {
+    animation: none !important;
+  }
+}
