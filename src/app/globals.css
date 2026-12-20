@@ -211,11 +211,32 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee,
   .pipeline-pulse,
-  .orb-breathe {
+  .orb-breathe,
+  .animate-text-shimmer {
     animation: none !important;
   }
 
   .gold-btn:hover::after {
     animation: none !important;
   }
+}
+
+@keyframes text-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-text-shimmer {
+  background: linear-gradient(90deg, #f7e1a0 0%, #d4af37 35%, #38bdf8 65%, #f7e1a0 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: text-shimmer 6s ease infinite;
 }

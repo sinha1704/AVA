@@ -6,6 +6,7 @@ import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import NeuralCanvas from './NeuralCanvas';
 import ArchitecturePipeline from './ArchitecturePipeline';
 import VoiceOrb from './VoiceOrb';
+import AnimatedNumber from './AnimatedNumber';
 import {
   Phone,
   Sparkles,
@@ -694,14 +695,14 @@ export default function AvatekPortal({
             transition={{ duration: 0.6 }}
             className="lg:col-span-7 space-y-6"
           >
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-300 text-xs font-medium">
-              <Sparkles className="w-3.5 h-3.5" />
-              Sole Flagship Brand: AVA • Enterprise AI &amp; Cloud SaaS
+            <div className="inline-flex items-center gap-2.5 text-[11px] font-mono uppercase tracking-[0.18em] text-amber-300/90">
+              <span className="w-2 h-2 rounded-full bg-amber-400" />
+              AVA &bull; Enterprise AI &amp; Cloud SaaS
             </div>
 
             <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.08]">
               Engineering Tomorrow&apos;s{' '}
-              <span className="gold-gradient-text">Intelligence</span> for Global Enterprises.
+              <span className="animate-text-shimmer">Intelligence</span> for Global Enterprises.
             </h1>
 
             <p className="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
@@ -730,13 +731,23 @@ export default function AvatekPortal({
               </motion.button>
             </div>
 
-            <div className="flex flex-wrap gap-2 pt-3 text-[11px] text-slate-300">
-              <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10">🛡 GDPR &amp; EU AI Act</span>
-              <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10">🏥 HIPAA Zero-Retention</span>
-              <span className="px-3 py-1 rounded-full bg-white/5 border border-white/10">🇮🇳 India DPDP &amp; TCPA</span>
-              <span className="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">
-                🌐 Active Desk: {CURRENCY_CONFIG[currency].deskLabel}
-              </span>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-white/10 text-[11px] font-mono text-slate-400">
+              <div>
+                <div className="text-slate-200 font-semibold">GDPR &amp; EU AI Act</div>
+                <div className="text-[10px] text-slate-500">Aligned</div>
+              </div>
+              <div>
+                <div className="text-slate-200 font-semibold">HIPAA BAA</div>
+                <div className="text-[10px] text-slate-500">Zero-Retention</div>
+              </div>
+              <div>
+                <div className="text-slate-200 font-semibold">India DPDP &amp; TCPA</div>
+                <div className="text-[10px] text-slate-500">Compliant</div>
+              </div>
+              <div>
+                <div className="text-emerald-400 font-semibold">{CURRENCY_CONFIG[currency].deskLabel}</div>
+                <div className="text-[10px] text-slate-500">Active Desk</div>
+              </div>
             </div>
           </motion.div>
 
@@ -810,16 +821,34 @@ export default function AvatekPortal({
                 <button
                   key={s.id}
                   onClick={() => setSlideIdx(idx)}
-                  className={`text-[11px] px-2.5 py-1 rounded-lg transition ${
+                  className={`relative text-[11px] px-2.5 py-1 rounded-lg transition ${
                     idx === slideIdx
-                      ? 'bg-amber-400 text-black font-bold'
+                      ? 'text-black font-bold'
                       : 'bg-white/5 text-slate-400 hover:text-white'
                   }`}
                 >
-                  {s.pill}
+                  {idx === slideIdx && (
+                    <motion.span
+                      layoutId="hero-pill-bg"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      className="absolute inset-0 rounded-lg bg-amber-400 -z-0"
+                    />
+                  )}
+                  <span className="relative z-10">{s.pill}</span>
                 </button>
               ))}
             </div>
+            {autoplay && (
+              <div className="h-[2px] w-full rounded-full bg-white/10 overflow-hidden">
+                <motion.div
+                  key={slideIdx}
+                  initial={{ scaleX: 0 }}
+                  animate={{ scaleX: 1 }}
+                  transition={{ duration: 6, ease: 'linear' }}
+                  className="h-full w-full origin-left bg-gradient-to-r from-amber-400 to-sky-400"
+                />
+              </div>
+            )}
           </motion.div>
         </section>
 
@@ -852,12 +881,17 @@ export default function AvatekPortal({
                 Edge Voice Latency
               </div>
               <div className="text-2xl font-bold tabular-nums text-sky-400 mt-0.5">
-                {settingsMap.edge_latency_ms || '312ms'}
+                <AnimatedNumber
+                  value={parseInt(settingsMap.edge_latency_ms || '312', 10) || 312}
+                  suffix="ms"
+                />
               </div>
             </div>
             <div>
               <div className="text-[11px] font-mono text-slate-400 uppercase">Ticket Containment</div>
-              <div className="text-2xl font-bold tabular-nums text-emerald-400 mt-0.5">84.0%</div>
+              <div className="text-2xl font-bold tabular-nums text-emerald-400 mt-0.5">
+                <AnimatedNumber value={84.0} decimals={1} suffix="%" />
+              </div>
             </div>
             <div>
               <div className="text-[11px] font-mono text-slate-400 uppercase flex items-center gap-1.5">
@@ -865,7 +899,7 @@ export default function AvatekPortal({
                 Production Blueprints
               </div>
               <div className="text-2xl font-bold tabular-nums text-amber-400 mt-0.5">
-                {initialSolutions.length} Active
+                <AnimatedNumber value={initialSolutions.length} suffix=" Active" />
               </div>
             </div>
             <div>
@@ -1105,13 +1139,20 @@ export default function AvatekPortal({
               <button
                 key={tab.key}
                 onClick={() => setPillarFilter(tab.key)}
-                className={`px-4 py-2 rounded-xl text-xs font-semibold transition ${
+                className={`relative px-4 py-2 rounded-xl text-xs font-semibold transition ${
                   pillarFilter === tab.key
-                    ? 'gold-btn'
+                    ? 'text-slate-950'
                     : 'bg-white/5 border border-white/10 text-slate-300 hover:border-amber-400/40'
                 }`}
               >
-                {tab.label}
+                {pillarFilter === tab.key && (
+                  <motion.span
+                    layoutId="solution-tab-bg"
+                    transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                    className="absolute inset-0 rounded-xl bg-gradient-to-r from-amber-200 via-amber-400 to-amber-600 -z-0"
+                  />
+                )}
+                <span className="relative z-10">{tab.label}</span>
               </button>
             ))}
           </div>
