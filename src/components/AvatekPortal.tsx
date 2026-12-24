@@ -1385,8 +1385,8 @@ export default function AvatekPortal({
               className="rounded-2xl border border-white/10 bg-white/[0.03] hover:border-amber-500/35 p-5 space-y-2 transition"
             >
               <div className="text-xs font-mono text-amber-400">🇮🇳 GLOBAL INNOVATION HUB</div>
-              <h3 className="font-bold">11th Floor, Unit 5B-1116, Ecospace Business Towers</h3>
-              <p className="text-xs text-slate-400">New Town, Kolkata – 700160, India</p>
+              <h3 className="font-bold">Unit 5B-0710, 7th Floor, Block 5B (Central Tower)</h3>
+              <p className="text-xs text-slate-400">Ecospace Business Towers, Action Area II, New Town, Kolkata – 700160, India</p>
               <div className="font-mono text-xs text-emerald-400 pt-2">IST: {clocks.ist}</div>
             </motion.div>
 
@@ -1458,7 +1458,7 @@ export default function AvatekPortal({
               </span>
             </div>
             <p className="leading-relaxed">
-              11th Floor, Unit 5B-1116, Ecospace Business Towers, New Town, Kolkata – 700160, India
+              Unit 5B-0710, 7th Floor, Block 5B (Central Tower), Ecospace Business Towers, Action Area II, New Town, Kolkata – 700160, India
             </p>
             <p className="font-mono text-[11px] text-slate-400">CIN: U62099WB2026PTC290331</p>
             <p className="font-mono text-[11px] text-emerald-400">● 24/7 NOC &amp; Global Delivery</p>

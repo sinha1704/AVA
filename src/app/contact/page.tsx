@@ -205,7 +205,7 @@ export default function ContactPage() {
                 <MapPin className="w-4 h-4" /> India Headquarters
               </div>
               <p className="text-sm text-slate-200 leading-relaxed">
-                11th Floor, Unit 5B-1116, Ecospace Business Towers, New Town, Kolkata – 700160, India
+                Unit 5B-0710, 7th Floor, Block 5B (Central Tower), Ecospace Business Towers, Action Area II, New Town, Kolkata – 700160, India
               </p>
               <a
                 href="tel:+913340008900"

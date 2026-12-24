@@ -40,7 +40,7 @@ export default function RefundPolicyPage() {
             Refund Policy
           </h1>
           <p className="text-xs text-slate-400">
-            Effective Date: January 1, 2026 • Avatek Global Technologies Private Limited, 11th Floor, Unit 5B-1116, Ecospace Business Towers, New Town, Kolkata – 700160, India
+            Effective Date: January 1, 2026 • Avatek Global Technologies Private Limited, Unit 5B-0710, 7th Floor, Block 5B (Central Tower), Ecospace Business Towers, Action Area II, New Town, Kolkata – 700160, India
           </p>
         </div>
 

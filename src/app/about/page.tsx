@@ -121,7 +121,7 @@ export default function AboutPage() {
             </span>
             <h2 className="text-2xl font-bold text-white">New Town Ecospace Hub, Kolkata</h2>
             <p className="text-sm text-slate-300 leading-relaxed">
-              11th Floor, Unit 5B-1116, Ecospace Business Towers, New Town, Kolkata – 700160, India
+              Unit 5B-0710, 7th Floor, Block 5B (Central Tower), Ecospace Business Towers, Action Area II, New Town, Kolkata – 700160, India
             </p>
             <p className="text-sm font-mono text-amber-300">+91 33 4000 8900</p>
             <p className="text-xs text-slate-400 pt-1">
